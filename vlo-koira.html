@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vlo koira · Claim Now · এক্সক্লুসিভ অফার</title>
+    <!-- Font Awesome 6 (free) for pro icons & animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f1a2b 0%, #1d2c3c 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+            color: #e9edf2;
+        }
+
+        /* modern glass-card container */
+        .glass-collection {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(18, 28, 40, 0.75);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 40px;
+            border: 1px solid rgba(72, 120, 184, 0.3);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255,255,255,0.08);
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        .header-animated {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-animated h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ffffff, #bdd9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 5px rgba(0,50,100,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-live {
+            background: #ff3b5c;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            box-shadow: 0 0 15px #ff3b5c;
+            animation: pulse-red 1.8s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 59, 92, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); }
+        }
+
+        .vlo-tag {
+            background: #7b2cbf;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #9d4edd;
+        }
+
+        /* professionelles Kachel-Layout */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .offer-card {
+            background: rgba(12, 22, 34, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(74, 128, 204, 0.3);
+            border-radius: 32px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            transition: transform 0.25s ease, box-shadow 0.35s, border-color 0.2s;
+            box-shadow: 0 15px 30px -15px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #2a5f8a, #1e3b4f, #142c3c);
+            border-radius: 34px;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 180, 255, 0.7);
+            box-shadow: 0 30px 40px -12px #000000cc, 0 0 0 1px rgba(0, 191, 255, 0.4);
+        }
+
+        .offer-card:hover::before {
+            opacity: 0.2;
+        }
+
+        /* bildbereich mit vlo style animation */
+        .image-wrapper {
+            width: 100%;
+            height: 170px;
+            border-radius: 24px;
+            background: #0e1d2b;
+            margin-bottom: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 -1px 3px rgba(0,0,0,0.8), 0 10px 15px -10px #000;
+            border: 1px solid #2d4b6b;
+            animation: vlo-pulse 3s infinite alternate;
+        }
+
+        @keyframes vlo-pulse {
+            0% { border-color: #2d4b6b; box-shadow: 0 0 5px #2d4b6b; }
+            100% { border-color: #7b2cbf; box-shadow: 0 0 15px #7b2cbf; }
+        }
+
+        .image-placeholder {
+            font-size: 4.5rem;
+            text-shadow: 0 5px 15px #00000050;
+            animation: float 3s infinite ease-in-out;
+            color: #c0e0ff;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .offer-title {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .region-chip {
+            background: #1f496e;
+            color: #b3dbff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #2e74b3;
+            letter-spacing: 0.3px;
+        }
+
+        .offer-description {
+            font-size: 0.9rem;
+            color: #b2c9e0;
+            margin: 0.6rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stars-reviews {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffb83b;
+            font-size: 0.85rem;
+        }
+
+        .stars-reviews i {
+            color: #ffb83b;
+            margin-right: 2px;
+        }
+
+        .review-count {
+            background: #253b50;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            color: #b9d9fc;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid #3b6180;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 0.6rem 0 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .price-highlight {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            background: linear-gradient(145deg, #fff0cf, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .price-old {
+            font-size: 1rem;
+            color: #90a9c2;
+            text-decoration: line-through 2px #ff5f6d;
+        }
+
+        /* CLAIM NOW BUTTON with vlo style */
+        .claim-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 18px -8px #00000080, 0 0 0 0 rgba(157, 78, 221, 0.6);
+            width: 100%;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .claim-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .claim-btn:hover {
+            background: linear-gradient(135deg, #8a3ed6, #aa5ee8);
+            gap: 16px;
+            box-shadow: 0 15px 22px -6px #000, 0 0 0 2px rgba(157, 78, 221, 0.6);
+            transform: scale(1.02);
+        }
+
+        .claim-btn:hover i {
+            transform: translateX(6px);
+        }
+
+        .claim-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 150%;
+            height: 200%;
+            background: rgba(255,255,255,0.2);
+            transform: rotate(25deg) translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .claim-btn:hover::after {
+            transform: rotate(25deg) translateX(100%);
+        }
+
+        /* vlo special meta */
+        .meta-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #90b0d0;
+            margin-top: 1rem;
+            border-top: 1px dashed #2f4b6b;
+            padding-top: 0.8rem;
+        }
+
+        .vlo-badge {
+            background: #7b2cbf;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            animation: vlo-soft-pulse 2s infinite;
+        }
+
+        @keyframes vlo-soft-pulse {
+            0% { opacity: 0.8; background: #7b2cbf; }
+            50% { opacity: 1; background: #9d4edd; box-shadow: 0 0 8px #9d4edd; }
+            100% { opacity: 0.8; background: #7b2cbf; }
+        }
+
+        .global-review-strip {
+            background: #0d1f2c;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border: 1px solid #7b2cbf;
+            margin-top: 2rem;
+        }
+
+        .review-avatars {
+            display: flex;
+            align-items: center;
+        }
+
+        .review-avatars i {
+            font-size: 2.4rem;
+            margin-left: -8px;
+            background: #1e3b4c;
+            border-radius: 50%;
+            border: 2px solid #7b2cbf;
+            color: #c0e0ff;
+        }
+
+        .global-stars i {
+            color: #ffb83b;
+            margin-right: 3px;
+            font-size: 1.2rem;
+        }
+
+        .global-text {
+            font-weight: 500;
+            color: white;
+        }
+
+        /* mobile optimierung */
+        @media (max-width: 660px) {
+            .glass-collection {
+                padding: 1.5rem;
+            }
+            .header-animated h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .vlo-watermark {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #5d7a9a;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-collection">
+        <!-- Überschrift mit vlo koira style -->
+        <div class="header-animated">
+            <h1>
+                <i class="fas fa-crown" style="color: #9d4edd;"></i>
+                vlo koira · Germany
+            </h1>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div class="badge-live"><i class="fas fa-circle" style="font-size: 0.6rem; margin-right: 5px;"></i> CLAIM NOW</div>
+                <div class="vlo-tag"><i class="fas fa-bolt"></i> vlo style</div>
+            </div>
+        </div>
+
+        <!-- Angebote Grid mit vlo angepassten Claim Now Buttons & Bewertungen -->
+        <div class="offer-grid">
+            <!-- 1. iPhone 16 Plus -->
+            <div class="offer-card">
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+                <div class="offer-title">
+                    iPhone 16 Plus
+                    <span class="region-chip"><i class="fas fa-map-pin"></i> Germany</span>
+                </div>
+                <div class="offer-description">
+                    <span><i class="fas fa-microchip"></i> A18 · 5G</span>
+                    <div class="stars-reviews">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span class="review-count">4.8 (312)</span>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <span class="price-highlight">ab 1.149 €</span>
+                    <span class="price-old">1.299 €</span>
+                </div>
+                <!-- vlo CLAIM NOW BUTTON -->
+                <a href="https://smrturl.co/a/s004ca26f15/378?s1=" class="claim-btn" target="_blank">
+                    <span>vlo Claim Now</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="meta-footer">
+                    <span><i class="far fa-clock"></i> 12h left</span>
+                    <span class="vlo-badge"><i class="fas fa-fire"></i> 147 vlo</span>
+                </div>
+            </div>
+
+            <!-- 2. iPad Air -->
+            <div class="offer-card">
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                </div>
+                <div class="offer-title">
+                    iPad Air
+                    <span class="region-chip"><i class="fas fa-map-pin"></i> Germany</span>
+                </div>
+                <div class="offer-description">
+                    <span><i class="fas fa-pencil-alt"></i> M2 · 13"</span>
+                    <div class="stars-reviews">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="review-count">5.0 (98)</span>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <span class="price-highlight">769 €</span>
+                    <span class="price-old">899 €</span>
+                </div>
+                <a href="https://smrturl.co/a/s004ca26f15/15308?s1=" class="claim-btn" target="_blank">
+                    <span>vlo Claim Now</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="meta-footer">
+                    <span><i class="far fa-clock"></i> 6h left</span>
+                    <span class="vlo-badge"><i class="fas fa-fire"></i> 83 vlo</span>
+                </div>
+            </div>
+
+            <!-- 3. 1.000 € Klarna-Guthaben -->
+            <div class="offer-card">
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <i class="fas fa-gift" style="color: #ffcf8a;"></i>
+                    </div>
+                </div>
+                <div class="offer-title">
+                    🎁 1.000 € Klarna
+                    <span class="region-chip"><i class="fas fa-map-pin"></i> Germany</span>
+                </div>
+                <div class="offer-description">
+                    <span><i class="fas fa-tag"></i> Gewinnspiel</span>
+                    <div class="stars-reviews">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="review-count">4.9 (1.2k)</span>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <span class="price-highlight">0 €</span>
+                    <span class="price-old">Teilnahme</span>
+                </div>
+                <a href="https://smrturl.co/a/s004ca26f15/18306?s1=" class="claim-btn" target="_blank">
+                    <span>vlo sichern</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="meta-footer">
+                    <span><i class="far fa-clock"></i> 3d rest</span>
+                    <span class="vlo-badge"><i class="fas fa-fire"></i> 2.1k vlo</span>
+                </div>
+            </div>
+
+            <!-- 4. EDEKA 250 € -->
+            <div class="offer-card">
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <i class="fas fa-shopping-basket" style="color: #b0e57c;"></i>
+                    </div>
+                </div>
+                <div class="offer-title">
+                    EDEKA 250 €
+                    <span class="region-chip"><i class="fas fa-map-pin"></i> Germany</span>
+                </div>
+                <div class="offer-description">
+                    <span><i class="fas fa-euro-sign"></i> Geschenkkarte</span>
+                    <div class="stars-reviews">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="review-count">4.7 (435)</span>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <span class="price-highlight">220 €</span>
+                    <span class="price-old">250 €</span>
+                </div>
+                <a href="https://smrturl.co/a/s004ca26f15/505?s1=" class="claim-btn" target="_blank">
+                    <span>vlo Claim Now</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="meta-footer">
+                    <span><i class="far fa-clock"></i> 8h rest</span>
+                    <span class="vlo-badge"><i class="fas fa-fire"></i> 61 vlo</span>
+                </div>
+            </div>
+
+            <!-- 5. Winter Olympics -->
+            <div class="offer-card">
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <i class="fas fa-snowboarding"></i>
+                    </div>
+                </div>
+                <div class="offer-title">
+                    ⛷️ Winter Olympics
+                    <span class="region-chip"><i class="fas fa-map-pin"></i> Germany</span>
+                </div>
+                <div class="offer-description">
+                    <span><i class="fas fa-ticket-alt"></i> Events · Tickets</span>
+                    <div class="stars-reviews">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span class="review-count">4.6 (219)</span>
+                    </div>
+                </div>
+                <div class="price-row">
+                    <span class="price-highlight">ab 49 €</span>
+                    <span class="price-old">79 €</span>
+                </div>
+                <a href="https://smrturl.co/a/s004ca26f15/18583?s1=" class="claim-btn" target="_blank">
+                    <span>vlo Claim Now</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="meta-footer">
+                    <span><i class="far fa-clock"></i> 2d rest</span>
+                    <span class="vlo-badge"><i class="fas fa-fire"></i> 125 vlo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- vlo REVIEW-BEREICH -->
+        <div class="global-review-strip">
+            <div class="review-avatars">
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="global-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span class="global-text"> 4.85 · 2.100+ vlo reviews</span>
+            </div>
+            <div style="color: #b4d4fc;">
+                <i class="fas fa-check-circle" style="color: #9d4edd;"></i> 98% vlo approved
+            </div>
+        </div>
+
+        <!-- vlo watermark -->
+        <div class="vlo-watermark">
+            <i class="fas fa-crown"></i> vlo koira · premium deals germany <i class="fas fa-crown"></i>
+        </div>
+    </div>
+</body>
+</html>
